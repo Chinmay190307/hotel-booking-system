@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Booking Management System - SE Project</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="header-container">
+      <h1>Grand Stay Hotel</h1>
+      <p class="subtitle">Software Engineering Project: Hotel Booking Management System</p>
+    </div>
+    <nav>
+      <button class="nav-btn active" onclick="switchTab('module1')">1. Room Catalog (Arav)</button>
+      <button class="nav-btn" onclick="switchTab('module2')">2. Book Room (Bharat)</button>
+      <button class="nav-btn" onclick="switchTab('module3')">3. Bookings & Billing (Bhavya)</button>
+      <button class="nav-btn" onclick="switchTab('module4')">4. Customer Feedback (Chinmay)</button>
+    </nav>
+  </header>
+
+  <!-- Team Credits Bar -->
+  <section class="team-bar">
+    <div class="team-title"><strong>Project Team & Modules:</strong></div>
+    <div class="team-members">
+      <span class="badge">Module 1: Arav Singh</span>
+      <span class="badge">Module 2: Bharat Motwani</span>
+      <span class="badge">Module 3: Bhavya Soni</span>
+      <span class="badge">Module 4: Chinmay Vijayvargiya</span>
+    </div>
+  </section>
+
+  <main class="content-container">
+
+    <!-- MODULE 1: Room Catalog & Availability (Arav Singh) -->
+    <section id="module1" class="tab-content active">
+      <div class="module-header">
+        <h2>Module 1: Available Rooms & Filter</h2>
+        <span class="author-tag">Developed by: Arav Singh</span>
+      </div>
+      <p class="module-desc">Browse available rooms, check pricing per night, and filter by room category.</p>
+
+      <div class="filter-controls">
+        <label for="roomTypeFilter"><strong>Filter by Type:</strong></label>
+        <select id="roomTypeFilter" onchange="filterRooms()">
+          <option value="All">All Rooms</option>
+          <option value="Standard">Standard Single / Double</option>
+          <option value="Deluxe">Deluxe Room</option>
+          <option value="Suite">Executive Suite</option>
+        </select>
+      </div>
+
+      <div id="roomGrid" class="cards-grid">
+        <!-- Room cards will be injected by JavaScript -->
+      </div>
+    </section>
+
+    <!-- MODULE 2: Booking Form & Guest Registration (Bharat Motwani) -->
+    <section id="module2" class="tab-content">
+      <div class="module-header">
+        <h2>Module 2: Reservation & Guest Details</h2>
+        <span class="author-tag">Developed by: Bharat Motwani</span>
+      </div>
+      <p class="module-desc">Enter guest details, select dates, and confirm room reservation.</p>
+
+      <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="simple-form">
+        <div class="form-group">
+          <label for="guestName">Full Name:</label>
+          <input type="text" id="guestName" placeholder="e.g. John Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label for="guestPhone">Phone Number:</label>
+          <input type="tel" id="guestPhone" placeholder="e.g. 9876543210" required>
+        </div>
+
+        <div class="form-group">
+          <label for="guestEmail">Email Address:</label>
+          <input type="email" id="guestEmail" placeholder="e.g. guest@example.com" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group half">
+            <label for="selectedRoom">Select Room:</label>
+            <select id="selectedRoom" required onchange="updatePricePreview()">
+              <!-- Options populated by JS -->
+            </select>
+          </div>
+          <div class="form-group half">
+            <label for="guestCount">Number of Guests:</label>
+            <input type="number" id="guestCount" min="1" max="4" value="1" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group half">
+            <label for="checkInDate">Check-In Date:</label>
+            <input type="date" id="checkInDate" required onchange="calculateEstimatedTotal()">
+          </div>
+          <div class="form-group half">
+            <label for="checkOutDate">Check-Out Date:</label>
+            <input type="date" id="checkOutDate" required onchange="calculateEstimatedTotal()">
+          </div>
+        </div>
+
+        <div class="price-estimate-box">
+          <span>Estimated Total: </span>
+          <strong id="estimatedAmount">₹ 0</strong>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Confirm & Book Room</button>
+      </form>
+    </section>
+
+    <!-- MODULE 3: Booking Records & Bill Summary (Bhavya Soni) -->
+    <section id="module3" class="tab-content">
+      <div class="module-header">
+        <h2>Module 3: Manage Bookings & Billing</h2>
+        <span class="author-tag">Developed by: Bhavya Soni</span>
+      </div>
+      <p class="module-desc">View existing reservations, check-in status, calculate invoice bills, and cancel bookings.</p>
+
+      <div class="table-responsive">
+        <table id="bookingsTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Guest Name</th>
+              <th>Room</th>
+              <th>Dates</th>
+              <th>Total Bill</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="bookingsTableBody">
+            <!-- Bookings populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODULE 4: Customer Feedback & Support (Chinmay Vijayvargiya) -->
+    <section id="module4" class="tab-content">
+      <div class="module-header">
+        <h2>Module 4: Customer Review & Rating</h2>
+        <span class="author-tag">Developed by: Chinmay Vijayvargiya</span>
+      </div>
+      <p class="module-desc">Share feedback about your stay, rate our room service, and view guest reviews.</p>
+
+      <div class="feedback-layout">
+        <!-- Feedback Form -->
+        <form id="feedbackForm" onsubmit="handleFeedbackSubmit(event)" class="simple-form feedback-form">
+          <h3>Leave a Review</h3>
+          <div class="form-group">
+            <label for="reviewerName">Your Name:</label>
+            <input type="text" id="reviewerName" placeholder="e.g. John Doe" required>
+          </div>
+
+          <div class="form-group">
+            <label for="reviewRating">Rating:</label>
+            <select id="reviewRating" required>
+              <option value="5">⭐⭐⭐⭐⭐ (5 - Excellent)</option>
+              <option value="4">⭐⭐⭐⭐ (4 - Very Good)</option>
+              <option value="3">⭐⭐⭐ (3 - Average)</option>
+              <option value="2">⭐⭐ (2 - Poor)</option>
+              <option value="1">⭐ (1 - Terrible)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="reviewComment">Your Feedback / Comments:</label>
+            <textarea id="reviewComment" rows="3" placeholder="Write your experience with our rooms and staff..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Submit Feedback</button>
+        </form>
+
+        <!-- Feedback List -->
+        <div class="feedback-list-box">
+          <h3>Recent Guest Reviews</h3>
+          <div id="reviewsList" class="reviews-container">
+            <!-- Reviews injected by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>Software Engineering (SE) Mini-Project &copy; 2026 | Hotel Booking Management System</p>
+    <p class="team-footer">
+      Contributors: Arav Singh | Bharat Motwani | Bhavya Soni | Chinmay Vijayvargiya
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
